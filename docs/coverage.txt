@@ -1,0 +1,16 @@
+Name                                      Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------
+src/validpykit/__init__.py                   10      0   100%
+src/validpykit/__main__.py                    3      3     0%   1-4
+src/validpykit/_json.py                       6      0   100%
+src/validpykit/chain.py                      42      3    93%   41, 48, 55
+src/validpykit/cli.py                        48      0   100%
+src/validpykit/decorators.py                 27      0   100%
+src/validpykit/files.py                      35      2    94%   39-40
+src/validpykit/integrations/__init__.py       0      0   100%
+src/validpykit/integrations/fastapi.py       15      0   100%
+src/validpykit/integrations/flask.py         21      0   100%
+src/validpykit/schema.py                     85      0   100%
+src/validpykit/validate.py                  184      9    95%   73-74, 91, 130-131, 245, 259, 275, 290
+-----------------------------------------------------------------------
+TOTAL                                       476     17    96%
