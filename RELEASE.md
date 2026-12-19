@@ -1,24 +1,37 @@
 # Release checklist
 
-This archive is a local 1.0.0 release candidate. It is not published.
+The public repository is https://github.com/23f2004548/ValidPyKit.
+The first intended stable PyPI release is 1.0.0.
 
-1. Confirm PyPI project name availability using the publisher's own account.
-   A missing public listing does not guarantee a name can be registered.
-2. Confirm the MIT copyright notice and create a GitHub repository under the
-   intended account. The repository visibility is an owner decision.
-3. Run the CI test matrix and review coverage, including real Flask/FastAPI tests.
-4. Update project URLs in pyproject.toml to the confirmed repository.
-5. Change the version in pyproject.toml, src/validpykit/__init__.py and the CLI
-   version test to the chosen final version after passing release checks.
-6. In a clean virtual environment install the dev extras, run the tests, then:
+## Configure Trusted Publishing (one-time owner action)
 
-       python -m build
-       python -m twine check dist/*
+1. On GitHub, create an environment named `pypi` (Settings > Environments).
+   Restrict deployments to the main branch and configure required reviewers;
+   require manual approval before publishing.
+2. Sign into the package owner's PyPI account and configure a pending Trusted
+   Publisher at https://pypi.org/manage/account/publishing/ with:
+   - PyPI project name: validpykit
+   - GitHub owner: 23f2004548
+   - GitHub repository: ValidPyKit
+   - Workflow filename: publish.yml
+   - Environment: pypi
+3. Do not add API tokens or account credentials to GitHub or source files.
+   PyPI will create the project at first successful upload. A pending publisher
+   does not reserve the name.
 
-7. Check the installed package and CLI from the built wheel. Prepare TestPyPI
-   or PyPI trusted publishing under the package owner's own account.
-8. Publish only after the owner approves the release, and create a matching
-   Git tag and release notes. Do not commit PyPI credentials to the repository.
+## Publish a version
 
-The import module and CLI are validpykit. Do not publish this project as validpy
-or use pip install validpy to obtain it: that name is another project.
+1. Confirm the release version in pyproject.toml, the package __init__.py and
+   tests/test_cli.py. Update CHANGELOG.md.
+2. Confirm the CI matrix is green on main.
+3. In GitHub Actions, select Publish to PyPI, Run workflow, branch main,
+   and enter the exact metadata version (initially 1.0.0).
+4. The workflow runs all nine platform/Python test jobs, builds and checks the
+   distributions, and smoke-tests the wheel. Review the pypi environment
+   deployment before approving it.
+5. Verify the version on PyPI, then install in a clean environment:
+   `python -m pip install validpykit==1.0.0`. Run `validpykit --version`.
+6. Create a corresponding Git tag and GitHub release after successful upload.
+
+PyPI name availability is only confirmed on successful upload. Never use
+`pip install validpy` to obtain this package; that is a different project.

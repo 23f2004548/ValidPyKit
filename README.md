@@ -1,8 +1,8 @@
 # ValidPyKit
 
-**Release candidate 1.0.0rc1** — formerly the local ValidPy project. The PyPI name validpy belongs to another project; this release uses the distinct distribution, import and CLI name validpykit.
+**Version 1.0.0** — formerly the local ValidPy project. The PyPI name validpy belongs to another project; this release uses the distinct distribution, import and CLI name validpykit.
 
-A dependency-free Python 3.10+ validation library (version 1.0.0rc1).
+A dependency-free Python 3.10+ validation library (version 1.0.0).
 
 ## Install locally
 
@@ -24,7 +24,7 @@ Validators: email, phone, url, password, ipv4, ipv6, integer, numeric, alphabeti
 
 Email and URL checks cover common formats only, not existence or reachability. Phone checks syntax only, not country-specific validity. Password checks composition, not actual security. Dates default to YYYY-MM-DD. Empty means None or a zero-length supported container; whitespace and zero are not empty. Numeric accepts finite float-compatible strings and numbers, excluding booleans.
 
-Licensed under MIT. Public PyPI publication is pending.
+Licensed under MIT. See the repository for release and publishing status.
 
 ## Version 0.2.0
 
@@ -201,10 +201,16 @@ The included GitHub Actions workflow runs tests, coverage reporting, and package
 builds on Windows, Linux and macOS across Python 3.10, 3.12 and 3.13 when pushed
 to a GitHub repository.
 
-## Release candidate
+## Installation and releases
 
-Install the local wheel using its filename (not a public package name).
-The package is not yet published. See [API reference](docs/API.md),
+Install the source directly from GitHub:
+
+```bash
+python -m pip install git+https://github.com/23f2004548/ValidPyKit.git
+```
+
+After the release is available on PyPI, use `python -m pip install validpykit`.
+See [API reference](docs/API.md),
 [release checklist](RELEASE.md), [contributing guide](CONTRIBUTING.md),
 and [MIT license](LICENSE).
 

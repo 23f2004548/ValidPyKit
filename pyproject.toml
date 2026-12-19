@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "validpykit"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Dependency-free data validation, composable schemas, and optional web integrations"
 keywords = ["validation", "schema", "data-validation", "cli", "forms"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
@@ -23,6 +23,12 @@ requires-python = ">=3.10"
 dependencies = []
 license = "MIT"
 license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://github.com/23f2004548/ValidPyKit"
+Repository = "https://github.com/23f2004548/ValidPyKit"
+Issues = "https://github.com/23f2004548/ValidPyKit/issues"
+Changelog = "https://github.com/23f2004548/ValidPyKit/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

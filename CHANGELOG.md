@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0
+- First stable version, promoted from 1.0.0rc1 after all nine GitHub CI jobs passed.
+- Added official GitHub project links and manually triggered PyPI Trusted Publishing workflow.
+- Preserved all 54 validators and existing public API.
+
 ## 1.0.0rc1
 - Renamed the distribution, module, and CLI from ValidPy to ValidPyKit to avoid a collision on PyPI.
 - MIT license, package metadata and typed-package marker.

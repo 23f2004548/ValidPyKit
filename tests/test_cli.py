@@ -25,7 +25,7 @@ class CLITest(unittest.TestCase):
             path.write_text('NaN')
             self.assertEqual(self.run_cli('check', str(path)).returncode, 1)
     def test_version(self):
-        self.assertEqual(self.run_cli('--version').stdout.strip(), '1.0.0rc1')
+        self.assertEqual(self.run_cli('--version').stdout.strip(), '1.0.0')
     def test_range(self):
         self.assertEqual(self.run_cli('number_range', '25', '--minimum', '18', '--maximum', '60').returncode, 0)
     def test_missing_file(self):
